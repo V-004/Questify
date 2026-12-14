@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questify — Gamified Daily Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <button type="button" id="mobile-menu-btn" class="icon-btn" aria-label="Open navigation menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <div class="mobile-brand">
+      <span class="brand-badge-sm" aria-hidden="true">Q</span>
+      <span class="brand-name-sm">Questify</span>
+    </div>
+    <div class="mobile-xp-pill" id="mobile-xp-pill">0 XP</div>
+  </header>
+
+  <!-- Sidebar Backdrop for Mobile -->
+  <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.9 5.88 6.5.94-4.7 4.58 1.11 6.48L12 16.8l-5.81 3.08 1.11-6.48-4.7-4.58 6.5-.94L12 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Questify</h1>
+            <p class="brand-subtitle">Daily Quest Planner</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-item active" data-view="dashboard">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="tasks">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>My Tasks</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="planner">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+            <span>Daily Planner</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="achievements">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+            <span>Achievements</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Level Mini Card -->
+      <div class="sidebar-level-card">
+        <div class="hud-banner" aria-hidden="true">
+          <span>★ PLAYER HUD</span>
+          <span>WORLD 1</span>
+        </div>
+        <div class="sidebar-level-head">
+          <span class="level-badge" id="sidebar-level-badge">Level 1</span>
+          <span class="sidebar-xp-text" id="sidebar-xp-text">0 XP</span>
+        </div>
+        <p class="sidebar-rank-name" id="sidebar-rank-name">Seedling Planner</p>
+        <div class="mini-progress-track" aria-hidden="true">
+          <div class="mini-progress-fill" id="sidebar-level-fill" style="width: 0%;"></div>
+        </div>
+        <p class="sidebar-next-level" id="sidebar-next-level">100 XP to Level 2</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Top Greeting & Controls Bar -->
+      <section class="top-bar">
+        <div class="greeting-block">
+          <div class="retro-sky-tag" aria-hidden="true">☁️ DAILY QUEST STAGE ★</div>
+          <h2 class="greeting-title" id="greeting-text">Good morning!</h2>
+          <p class="greeting-date" id="current-date-text">Loading date...</p>
+        </div>
+
+        <div class="top-actions">
+          <label class="date-picker-pill" for="active-date-input">
+            <span class="date-picker-label">Viewing:</span>
+            <input type="date" id="active-date-input" class="date-input-inline" aria-label="Select active date" />
+          </label>
+          <button type="button" id="open-add-task-btn" class="btn btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Task</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view-section active" aria-label="Dashboard">
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+          <article class="stat-card stat-peach">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="stat-body">
+              <p class="stat-label">Pending Today</p>
+              <p class="stat-value" id="stat-pending-count">0</p>
+              <p class="stat-hint" id="stat-pending-hint">Tasks remaining</p>
+            </div>
+          </article>
+
+          <article class="stat-card stat-mint">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="stat-body">
+              <p class="stat-label">Completed Today</p>
+              <p class="stat-value" id="stat-completed-count">0</p>
+              <p class="stat-hint" id="stat-completed-hint">+20 XP each</p>
+            </div>
+          </article>
+
+          <article class="stat-card stat-lavender">
+            <div class="stat-icon coin-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="12" y1="7" x2="12" y2="17"></line>
+              </svg>
+            </div>
+            <div class="stat-body">
+              <p class="stat-label">Total XP</p>
+              <p class="stat-value" id="stat-total-xp">0 XP</p>
+              <p class="stat-hint" id="stat-xp-hint">0 daily bonuses</p>
+            </div>
+          </article>
+
+          <article class="stat-card stat-purple">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+              </svg>
+            </div>
+            <div class="stat-body">
+              <p class="stat-label">Player Level</p>
+              <p class="stat-value" id="stat-level">Level 1</p>
+              <p class="stat-hint" id="stat-level-title">Seedling Planner</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Daily Progress Bar Card -->
+        <article class="card progress-card">
+          <div class="progress-header">
+            <div>
+              <h3 class="card-title" id="progress-card-title">Daily Progress</h3>
+              <p class="card-subtitle" id="daily-progress-fraction">0 of 0 tasks completed</p>
+            </div>
+            <div class="progress-badges">
+              <span class="bonus-pill" id="daily-bonus-badge">Complete all tasks for +50 XP</span>
+              <span class="progress-percent" id="daily-progress-percent">0%</span>
+            </div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="daily-progress-bar">
+            <div class="progress-fill" id="daily-progress-fill" style="width: 0%;"></div>
+          </div>
+        </article>
+
+        <!-- Dashboard Main 2-Column Area -->
+        <div class="dashboard-grid">
+          <!-- Task List Column -->
+          <article class="card panel-card">
+            <div class="panel-header">
+              <div>
+                <h3 class="card-title">Day's Quests</h3>
+                <p class="card-subtitle" id="dashboard-tasks-subtitle">Tasks for selected date</p>
+              </div>
+              <div class="filter-tabs" role="tablist" aria-label="Filter day tasks">
+                <button type="button" class="tab-btn active" data-dash-filter="all">All</button>
+                <button type="button" class="tab-btn" data-dash-filter="pending">Pending</button>
+                <button type="button" class="tab-btn" data-dash-filter="completed">Done</button>
+              </div>
+            </div>
+
+            <div id="dashboard-task-list" class="task-list"></div>
+          </article>
+
+          <!-- Daily Schedule Column -->
+          <article class="card panel-card">
+            <div class="panel-header">
+              <div>
+                <h3 class="card-title">Daily Schedule</h3>
+                <p class="card-subtitle">Includes automatic 1-hour breaks</p>
+              </div>
+              <span class="pill-tag pill-mint">1h Break Rule</span>
+            </div>
+
+            <div id="dashboard-schedule-list" class="schedule-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MY TASKS -->
+      <section id="view-tasks" class="view-section" aria-label="My Tasks">
+        <article class="card">
+          <div class="panel-header wrap-header">
+            <div>
+              <h3 class="card-title">All Tasks</h3>
+              <p class="card-subtitle" id="tasks-view-summary">Manage and filter your quests across all dates</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="task-search-input" placeholder="Search tasks by title or notes..." aria-label="Search tasks" />
+            </div>
+
+            <div class="toolbar-selects">
+              <select id="filter-status-select" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending Only</option>
+                <option value="completed">Completed Only</option>
+              </select>
+
+              <select id="filter-priority-select" aria-label="Filter by priority">
+                <option value="all">All Priorities</option>
+                <option value="high">High Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="low">Low Priority</option>
+              </select>
+
+              <select id="filter-date-select" aria-label="Filter by date scope">
+                <option value="all">All Dates</option>
+                <option value="selected">Selected Date</option>
+                <option value="today">Today Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="all-tasks-list" class="task-list"></div>
+        </article>
+      </section>
+
+      <!-- VIEW 3: DAILY PLANNER -->
+      <section id="view-planner" class="view-section" aria-label="Daily Planner">
+        <article class="card">
+          <div class="panel-header wrap-header">
+            <div>
+              <h3 class="card-title">Daily Time-Blocked Planner</h3>
+              <p class="card-subtitle" id="planner-subtitle">Every task is followed by a 1-hour recharge break to prevent burnout</p>
+            </div>
+
+            <div class="planner-nav">
+              <button type="button" id="planner-prev-day" class="btn btn-soft btn-sm">Prev Day</button>
+              <button type="button" id="planner-today-btn" class="btn btn-soft btn-sm">Today</button>
+              <button type="button" id="planner-next-day" class="btn btn-soft btn-sm">Next Day</button>
+            </div>
+          </div>
+
+          <div class="planner-summary-bar" id="planner-summary-bar">
+            <span class="summary-chip" id="planner-task-count">0 Tasks</span>
+            <span class="summary-chip" id="planner-focus-time">0m Focus Time</span>
+            <span class="summary-chip" id="planner-break-time">0m Break Time</span>
+          </div>
+
+          <div id="planner-schedule-list" class="schedule-list schedule-list-detailed"></div>
+        </article>
+      </section>
+
+      <!-- VIEW 4: ACHIEVEMENTS -->
+      <section id="view-achievements" class="view-section" aria-label="Achievements">
+        <article class="card achievements-banner">
+          <div>
+            <h3 class="card-title">Quest Achievements</h3>
+            <p class="card-subtitle" id="achievements-summary-text">Complete tasks and earn daily bonuses to unlock badges.</p>
+          </div>
+          <div class="achievements-stats-pills">
+            <span class="pill-tag pill-lavender" id="achievements-unlocked-pill">0 / 6 Unlocked</span>
+            <span class="pill-tag pill-mint" id="achievements-completed-pill">0 Tasks Done</span>
+          </div>
+        </article>
+
+        <div id="achievements-grid" class="achievements-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Task Modal -->
+  <div id="task-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Add New Task</h3>
+        <button type="button" id="close-task-modal" class="icon-btn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="task-form" novalidate>
+        <input type="hidden" id="task-id-input" />
+
+        <div class="form-group">
+          <label for="task-title-input">Task Title <span class="required-mark">*</span></label>
+          <input type="text" id="task-title-input" maxlength="100" placeholder="e.g. Finish Biology chapter notes" required />
+        </div>
+
+        <div class="form-group">
+          <label for="task-desc-input">Description <span class="optional-mark">(optional)</span></label>
+          <textarea id="task-desc-input" rows="2" maxlength="300" placeholder="Add helpful details, links, or study goals..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-priority-input">Priority</label>
+            <select id="task-priority-input">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-date-input">Date <span class="required-mark">*</span></label>
+            <input type="date" id="task-date-input" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-start-input">Start Time <span class="required-mark">*</span></label>
+            <input type="time" id="task-start-input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="task-duration-input">Duration (minutes) <span class="required-mark">*</span></label>
+            <input type="number" id="task-duration-input" min="5" max="480" step="5" value="45" required />
+          </div>
+        </div>
+
+        <div class="duration-presets" aria-label="Quick duration presets">
+          <span class="preset-label">Quick pick:</span>
+          <button type="button" class="preset-chip" data-duration="15">15m</button>
+          <button type="button" class="preset-chip" data-duration="30">30m</button>
+          <button type="button" class="preset-chip" data-duration="45">45m</button>
+          <button type="button" class="preset-chip" data-duration="60">1h</button>
+          <button type="button" class="preset-chip" data-duration="90">1.5h</button>
+          <button type="button" class="preset-chip" data-duration="120">2h</button>
+        </div>
+
+        <div class="time-preview-box" id="task-time-preview">
+          Select a start time and duration to preview your schedule slot and 1-hour break.
+        </div>
+
+        <div class="form-error-box" id="form-error-box" role="alert" hidden>
+          <p id="form-error-text"></p>
+          <button type="button" id="use-suggested-time-btn" class="btn btn-soft btn-xs" hidden>Use suggested time</button>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-task-modal" class="btn btn-soft">Cancel</button>
+          <button type="submit" id="save-task-btn" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="modal-card modal-card-sm">
+      <h3 id="delete-modal-title" class="modal-title">Delete Task?</h3>
+      <p class="modal-message" id="delete-modal-message">Are you sure you want to delete this task?</p>
+      <div class="modal-footer">
+        <button type="button" id="cancel-delete-btn" class="btn btn-soft">Keep Task</button>
+        <button type="button" id="confirm-delete-btn" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

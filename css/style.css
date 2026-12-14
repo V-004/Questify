@@ -1,0 +1,1682 @@
+/* =========================================================
+   Questify — Retro Platform-Game Productivity Dashboard
+   ========================================================= */
+
+:root {
+  /* Core Retro Palette */
+  --mario-red: #E52521;
+  --mario-red-dark: #B91C18;
+  --mario-red-soft: #FFEAEA;
+
+  --sky-blue: #049CD8;
+  --sky-blue-dark: #0377A6;
+  --sky-blue-soft: #E3F6FD;
+
+  --coin-yellow: #FBD000;
+  --coin-yellow-dark: #C89E00;
+  --coin-yellow-soft: #FFF7CC;
+
+  --pipe-green: #43B047;
+  --pipe-green-dark: #2D7D30;
+  --pipe-green-soft: #E8F7E9;
+
+  --bg-cloud: #FFF4D6;
+  --bg-surface: #FFFFFF;
+  --bg-surface-warm: #FFFDF7;
+  --bg-soft: #FFEEC4;
+
+  --text-dark: #263238;
+  --text-muted: #4F5D66;
+  --text-light: #6B7B85;
+
+  --border-pixel: #263238;
+  --border-soft: #E0D2AE;
+
+  --shadow-pixel: 4px 4px 0 #263238;
+  --shadow-pixel-sm: 2px 2px 0 #263238;
+  --shadow-btn: 0 4px 0 #263238;
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+  --sidebar-width: 266px;
+
+  --font-pixel: "Press Start 2P", "Courier New", monospace;
+  --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg-cloud);
+  color: var(--text-dark);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle decorative cloud sky background without cluttering content */
+body {
+  background-image:
+    radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.78) 0 44px, transparent 45px),
+    radial-gradient(circle at 92% 9%, rgba(255, 255, 255, 0.78) 0 30px, transparent 31px),
+    radial-gradient(circle at 85% 9.5%, rgba(255, 255, 255, 0.78) 0 28px, transparent 29px),
+    radial-gradient(circle at 38% 6%, rgba(4, 156, 216, 0.06) 0 2px, transparent 2.5px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   App Shell & Sidebar Navigation
+   ========================================================= */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-surface-warm);
+  border-right: 3px solid var(--border-pixel);
+  padding: 22px 18px 0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+  z-index: 40;
+  overflow-y: auto;
+}
+
+/* Subtle retro brick trim along the bottom of the sidebar */
+.sidebar::after {
+  content: "";
+  display: block;
+  margin: 14px -18px 0;
+  height: 12px;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--mario-red) 0 22px,
+    var(--border-pixel) 22px 24px,
+    var(--coin-yellow) 24px 46px,
+    var(--border-pixel) 46px 48px
+  );
+  border-top: 2.5px solid var(--border-pixel);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 6px 18px;
+  border-bottom: 2.5px dashed var(--border-soft);
+  margin-bottom: 18px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background-color: var(--coin-yellow);
+  color: var(--text-dark);
+  border: 2.5px solid var(--border-pixel);
+  box-shadow: var(--shadow-pixel-sm);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: var(--font-pixel);
+  font-size: 0.96rem;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: var(--mario-red);
+  text-shadow: 1.5px 1.5px 0 var(--coin-yellow);
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.nav-item:hover {
+  background-color: var(--sky-blue-soft);
+  border-color: var(--border-pixel);
+  transform: translateX(2px);
+}
+
+.nav-item.active {
+  background-color: var(--sky-blue);
+  color: #FFFFFF;
+  border-color: var(--border-pixel);
+  box-shadow: var(--shadow-pixel-sm);
+}
+
+/* Classic Game HUD Level Display in Sidebar */
+.sidebar-level-card {
+  background-color: var(--text-dark);
+  color: #FFFFFF;
+  border: 2.5px solid var(--border-pixel);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  box-shadow: 4px 4px 0 var(--sky-blue);
+  margin-top: auto;
+  padding-top: 13px;
+}
+
+.sidebar-top {
+  margin-bottom: 18px;
+}
+
+.hud-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-pixel);
+  font-size: 0.52rem;
+  letter-spacing: 0.05em;
+  color: var(--coin-yellow);
+  padding-bottom: 8px;
+  margin-bottom: 9px;
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.25);
+}
+
+.sidebar-level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.level-badge {
+  background-color: var(--mario-red);
+  color: #FFFFFF;
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1.5px solid #FFFFFF;
+  line-height: 1.2;
+}
+
+/* Gold Coin XP Pill in HUD */
+.sidebar-xp-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--coin-yellow);
+  color: var(--text-dark);
+  font-family: var(--font-pixel);
+  font-size: 0.58rem;
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: 1.5px solid #FFFFFF;
+  line-height: 1.2;
+}
+
+.sidebar-xp-text::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #FFF7CC;
+  border: 1.5px solid var(--coin-yellow-dark);
+  display: inline-block;
+}
+
+.sidebar-rank-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.mini-progress-track {
+  width: 100%;
+  height: 11px;
+  background-color: #161E22;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  background-color: var(--pipe-green);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.sidebar-next-level {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #CFD8DC;
+  margin-top: 7px;
+}
+
+/* Mobile Header (hidden on desktop) */
+.mobile-header {
+  display: none;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =========================================================
+   Main Content & Top Bar
+   ========================================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 26px 32px 46px;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.retro-sky-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  letter-spacing: 0.05em;
+  background-color: var(--sky-blue);
+  color: #FFFFFF;
+  border: 2px solid var(--border-pixel);
+  box-shadow: var(--shadow-pixel-sm);
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.greeting-title {
+  font-size: 1.72rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--text-dark);
+}
+
+.greeting-date {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.date-picker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-surface);
+  border: 2.5px solid var(--border-pixel);
+  border-radius: var(--radius-md);
+  padding: 7px 12px;
+  box-shadow: var(--shadow-pixel-sm);
+}
+
+.date-picker-label {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--sky-blue-dark);
+}
+
+.date-input-inline {
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  outline: none;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Chunky Retro Buttons & Pills
+   ========================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2.5px solid var(--border-pixel);
+  border-radius: var(--radius-md);
+  padding: 10px 17px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--border-pixel);
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--border-pixel);
+}
+
+.btn-primary {
+  background-color: var(--mario-red);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: #D21E1A;
+}
+
+.btn-soft {
+  background-color: var(--bg-surface);
+  color: var(--text-dark);
+}
+
+.btn-soft:hover {
+  background-color: var(--coin-yellow-soft);
+}
+
+.btn-danger {
+  background-color: var(--mario-red);
+  color: #FFFFFF;
+}
+
+.btn-danger:hover {
+  background-color: var(--mario-red-dark);
+}
+
+.btn-sm {
+  padding: 7px 13px;
+  font-size: 0.86rem;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 3px 0 var(--border-pixel);
+}
+
+.btn-sm:hover {
+  box-shadow: 0 5px 0 var(--border-pixel);
+}
+
+.btn-xs {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 var(--border-pixel);
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--text-dark);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--coin-yellow-soft);
+  border-color: var(--border-pixel);
+}
+
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 2px solid var(--border-pixel);
+}
+
+.pill-mint {
+  background-color: var(--pipe-green);
+  color: #FFFFFF;
+}
+
+.pill-lavender {
+  background-color: var(--coin-yellow);
+  color: var(--text-dark);
+}
+
+/* =========================================================
+   Views & Pixel-Bordered Cards
+   ========================================================= */
+
+.view-section {
+  display: none;
+}
+
+.view-section.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 2.5px solid var(--border-pixel);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-pixel);
+}
+
+.card-title {
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.card-subtitle {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* =========================================================
+   Dashboard Stat Cards (Coin XP, Game HUD Level, Counts)
+   ========================================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  background-color: var(--bg-surface);
+  border: 2.5px solid var(--border-pixel);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-pixel);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 var(--border-pixel);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  border: 2.5px solid var(--border-pixel);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-pixel-sm);
+}
+
+/* Pending Today -> Mario Red accent */
+.stat-peach {
+  background-color: var(--mario-red-soft);
+}
+
+.stat-peach .stat-icon {
+  background-color: var(--mario-red);
+  color: #FFFFFF;
+}
+
+/* Completed Today -> Pipe Green accent */
+.stat-mint {
+  background-color: var(--pipe-green-soft);
+}
+
+.stat-mint .stat-icon {
+  background-color: var(--pipe-green);
+  color: #FFFFFF;
+}
+
+/* Total XP -> Collectible Gold Coin card */
+.stat-lavender {
+  background-color: var(--coin-yellow-soft);
+}
+
+.stat-lavender .stat-icon,
+.stat-lavender .coin-icon {
+  border-radius: 50%;
+  background-color: var(--coin-yellow);
+  color: var(--text-dark);
+  box-shadow: inset 0 0 0 3px #FFF2A6, var(--shadow-pixel-sm);
+}
+
+/* Player Level -> Sky Blue Game HUD card */
+.stat-purple {
+  background-color: var(--sky-blue-soft);
+}
+
+.stat-purple .stat-icon {
+  background-color: var(--sky-blue);
+  color: var(--coin-yellow);
+}
+
+.stat-label {
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.stat-hint {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* =========================================================
+   Game Progress Meter
+   ========================================================= */
+
+.progress-card {
+  margin-bottom: 20px;
+  background-color: var(--bg-surface);
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.progress-badges {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bonus-pill {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--coin-yellow-soft);
+  color: var(--text-dark);
+  border: 2px solid var(--border-pixel);
+}
+
+.bonus-pill.claimed {
+  background-color: var(--pipe-green);
+  color: #FFFFFF;
+}
+
+.progress-percent {
+  font-family: var(--font-pixel);
+  font-size: 0.88rem;
+  color: var(--sky-blue-dark);
+}
+
+.progress-track {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  background-color: var(--bg-cloud);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2.5px solid var(--border-pixel);
+  box-shadow: inset 0 2px 0 rgba(38, 50, 56, 0.12);
+}
+
+/* Segmented retro meter tick overlay */
+.progress-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 18px,
+    rgba(38, 50, 56, 0.12) 18px 20px
+  );
+  pointer-events: none;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--sky-blue);
+  border-right: 2px solid var(--border-pixel);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.35);
+  transition: width 0.35s ease, background-color 0.3s ease;
+}
+
+.progress-fill.complete {
+  background-color: var(--pipe-green);
+  border-right: none;
+}
+
+/* =========================================================
+   Dashboard Two-Column Panels
+   ========================================================= */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel-card {
+  min-height: 360px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.wrap-header {
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: inline-flex;
+  background-color: var(--bg-cloud);
+  padding: 4px;
+  border-radius: 12px;
+  border: 2px solid var(--border-pixel);
+  gap: 4px;
+}
+
+.tab-btn {
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.tab-btn.active {
+  background-color: var(--coin-yellow);
+  color: var(--text-dark);
+  border-color: var(--border-pixel);
+}
+
+/* =========================================================
+   Task Cards & Priority Badges (Red, Yellow, Green)
+   ========================================================= */
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-warm);
+  border: 2px solid var(--border-pixel);
+  box-shadow: 2px 2px 0 rgba(38, 50, 56, 0.18);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 4px 0 var(--border-pixel);
+}
+
+.task-item.completed {
+  background-color: var(--pipe-green-soft);
+  border-color: var(--pipe-green-dark);
+}
+
+.task-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.task-check-btn {
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 8px;
+  border: 2.5px solid var(--border-pixel);
+  background-color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: transparent;
+  box-shadow: 0 2px 0 var(--border-pixel);
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.task-check-btn:hover {
+  background-color: var(--coin-yellow-soft);
+  transform: scale(1.06);
+}
+
+.task-item.completed .task-check-btn {
+  background-color: var(--pipe-green);
+  color: #FFFFFF;
+}
+
+.task-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.task-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.task-title {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-dark);
+  word-break: break-word;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Priority Badges: Mario Red, Coin Yellow, Pipe Green */
+.priority-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 1.5px solid var(--border-pixel);
+}
+
+.priority-high {
+  background-color: var(--mario-red);
+  color: #FFFFFF;
+}
+
+.priority-medium {
+  background-color: var(--coin-yellow);
+  color: var(--text-dark);
+}
+
+.priority-low {
+  background-color: var(--pipe-green);
+  color: #FFFFFF;
+}
+
+.task-desc {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 4px;
+  word-break: break-word;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+  font-size: 0.78rem;
+  color: var(--text-dark);
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--bg-cloud);
+  border: 1.5px solid var(--border-soft);
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+.task-xp-tag {
+  background-color: var(--coin-yellow);
+  color: var(--text-dark);
+  border: 1.5px solid var(--border-pixel);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.task-item.completed .task-xp-tag {
+  background-color: var(--pipe-green);
+  color: #FFFFFF;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.action-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.action-icon-btn:hover {
+  background-color: var(--sky-blue-soft);
+  color: var(--sky-blue-dark);
+  border-color: var(--border-pixel);
+}
+
+.action-icon-btn.delete-btn:hover {
+  background-color: var(--mario-red-soft);
+  color: var(--mario-red);
+  border-color: var(--border-pixel);
+}
+
+/* =========================================================
+   Daily Schedule Timeline
+   ========================================================= */
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.schedule-block {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-pixel);
+  background-color: var(--bg-surface-warm);
+  box-shadow: 2px 2px 0 rgba(38, 50, 56, 0.16);
+  transition: transform 0.15s ease;
+}
+
+.schedule-block:hover {
+  transform: translateY(-1px);
+}
+
+.schedule-block.is-completed {
+  background-color: var(--pipe-green-soft);
+  border-color: var(--pipe-green-dark);
+}
+
+.schedule-block.is-break {
+  background-color: var(--sky-blue-soft);
+  border: 2px dashed var(--sky-blue-dark);
+  box-shadow: none;
+  padding: 10px 14px;
+}
+
+.schedule-time-col {
+  min-width: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--mario-red);
+  border-right: 2px solid var(--border-soft);
+  padding-right: 12px;
+}
+
+.schedule-block.is-break .schedule-time-col {
+  color: var(--sky-blue-dark);
+  border-right-color: rgba(4, 156, 216, 0.35);
+}
+
+.schedule-duration {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.schedule-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.schedule-title {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--text-dark);
+}
+
+.schedule-note {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Planner View Helpers */
+.planner-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.planner-summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.summary-chip {
+  background-color: var(--coin-yellow-soft);
+  border: 2px solid var(--border-pixel);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+/* =========================================================
+   My Tasks Toolbar
+   ========================================================= */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-surface-warm);
+  border: 2px solid var(--border-pixel);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  color: var(--text-muted);
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.toolbar-selects {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar-selects select {
+  background-color: var(--bg-surface-warm);
+  border: 2px solid var(--border-pixel);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Achievements — Collectible Stars & Trophies
+   ========================================================= */
+
+.achievements-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  background-color: var(--sky-blue-soft);
+}
+
+.achievements-stats-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.badge-card {
+  background-color: var(--bg-surface);
+  border: 2.5px solid var(--border-pixel);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-pixel);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.badge-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 var(--border-pixel);
+}
+
+.badge-card.unlocked {
+  background-color: #FFFDF0;
+  box-shadow: 4px 4px 0 var(--coin-yellow), 6px 6px 0 var(--border-pixel);
+}
+
+.badge-card.locked {
+  background-color: #F4E8CA;
+  opacity: 0.82;
+}
+
+.badge-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge-icon {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2.5px solid var(--border-pixel);
+  display: grid;
+  place-items: center;
+  background-color: var(--coin-yellow);
+  color: var(--text-dark);
+  box-shadow: inset 0 0 0 3px #FFF2A6, var(--shadow-pixel-sm);
+}
+
+.badge-card.unlocked .badge-icon::after {
+  content: "★";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--mario-red);
+  color: #FFFFFF;
+  border: 2px solid var(--border-pixel);
+  font-size: 0.65rem;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.badge-card.locked .badge-icon {
+  background-color: #E3D7B9;
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
+.badge-status {
+  font-family: var(--font-pixel);
+  font-size: 0.52rem;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--border-pixel);
+}
+
+.badge-card.unlocked .badge-status {
+  background-color: var(--pipe-green);
+  color: #FFFFFF;
+}
+
+.badge-card.locked .badge-status {
+  background-color: #FFFFFF;
+  color: var(--text-muted);
+}
+
+.badge-name {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.badge-desc {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.badge-progress {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--sky-blue-dark);
+  margin-top: auto;
+}
+
+/* =========================================================
+   Empty States
+   ========================================================= */
+
+.empty-state {
+  text-align: center;
+  padding: 34px 18px;
+  border: 2.5px dashed var(--border-soft);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-warm);
+}
+
+.empty-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 10px;
+  border-radius: 13px;
+  background-color: var(--coin-yellow);
+  color: var(--text-dark);
+  border: 2px solid var(--border-pixel);
+  box-shadow: var(--shadow-pixel-sm);
+  display: grid;
+  place-items: center;
+}
+
+.empty-title {
+  font-weight: 800;
+  font-size: 1.04rem;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.empty-text {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  max-width: 340px;
+  margin: 0 auto 14px;
+}
+
+/* =========================================================
+   Modals & Forms
+   ========================================================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(38, 50, 56, 0.56);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 100;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 510px;
+  background-color: var(--bg-surface);
+  border: 3px solid var(--border-pixel);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: 6px 6px 0 var(--border-pixel);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.modal-card-sm {
+  max-width: 400px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--border-soft);
+}
+
+.modal-title {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.modal-message {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 10px 0 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-group label {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.required-mark {
+  color: var(--mario-red);
+}
+
+.optional-mark {
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-pixel);
+  background-color: var(--bg-surface-warm);
+  font-weight: 600;
+  outline: none;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--sky-blue);
+  box-shadow: 0 0 0 3px var(--sky-blue-soft);
+}
+
+.duration-presets {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.preset-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.preset-chip {
+  border: 2px solid var(--border-pixel);
+  background-color: var(--bg-cloud);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.preset-chip:hover {
+  background-color: var(--coin-yellow);
+  transform: translateY(-1px);
+}
+
+.time-preview-box {
+  background-color: var(--sky-blue-soft);
+  border: 2px solid var(--border-pixel);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.form-error-box {
+  background-color: var(--mario-red-soft);
+  border: 2px solid var(--mario-red);
+  color: var(--mario-red-dark);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* =========================================================
+   Toast Notifications
+   ========================================================= */
+
+.toast-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 150;
+  max-width: 340px;
+}
+
+.toast {
+  background-color: var(--text-dark);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 2.5px solid var(--border-pixel);
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-pixel);
+  animation: toastSlide 0.22s ease;
+}
+
+.toast.toast-xp {
+  background-color: var(--coin-yellow);
+  color: var(--text-dark);
+}
+
+.toast.toast-bonus {
+  background-color: var(--pipe-green);
+  color: #FFFFFF;
+}
+
+.toast.toast-warn {
+  background-color: var(--mario-red);
+  color: #FFFFFF;
+}
+
+@keyframes toastSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   Responsive Design (Tablet & Mobile)
+   ========================================================= */
+
+@media (max-width: 1080px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    background-color: var(--sky-blue);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--border-pixel);
+    position: sticky;
+    top: 0;
+    z-index: 35;
+  }
+
+  .mobile-header .icon-btn {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: var(--border-pixel);
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-badge-sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background-color: var(--coin-yellow);
+    color: var(--text-dark);
+    border: 2px solid var(--border-pixel);
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .brand-name-sm {
+    font-family: var(--font-pixel);
+    font-size: 0.78rem;
+    color: #FFFFFF;
+    text-shadow: 1.5px 1.5px 0 var(--border-pixel);
+  }
+
+  .mobile-xp-pill {
+    background-color: var(--coin-yellow);
+    color: var(--text-dark);
+    border: 2px solid var(--border-pixel);
+    font-family: var(--font-pixel);
+    font-size: 0.56rem;
+    padding: 5px 9px;
+    border-radius: 999px;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    transition: transform 0.24s ease;
+    box-shadow: 6px 0 0 rgba(38, 50, 56, 0.25);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay.visible {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(38, 50, 56, 0.45);
+    z-index: 38;
+  }
+
+  .main-content {
+    padding: 18px 16px 36px;
+  }
+
+  .greeting-title {
+    font-size: 1.38rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-item {
+    flex-direction: column;
+  }
+
+  .task-actions {
+    align-self: flex-end;
+  }
+
+  .schedule-block {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .schedule-time-col {
+    border-right: none;
+    border-bottom: 2px dashed var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 6px;
+  }
+}
